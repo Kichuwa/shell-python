@@ -1,7 +1,7 @@
-import sys, os
+import sys
 
 commands = {
-    "exit": lambda exit_code: os._exit(int(exit_code)),
+    "exit": lambda: sys.exit(0),
     "echo": lambda *args: print(" ".join(args))
 }
 
