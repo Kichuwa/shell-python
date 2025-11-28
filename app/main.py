@@ -1,12 +1,27 @@
-import sys
+import sys,os
+from pathlib import Path
+
+
+def type_cmd(cmd):
+    if cmd in commands:
+        print(f"{cmd} is a shell builtin")
+    
+    paths = os.environ.get("PATH", "").split(os.pathsep)
+    for path in paths:
+        file_path = Path(path) / cmd
+        if file_path.is_file() and os.access(file_path, os.X_OK):
+            print(f"{cmd} is {file_path}")
+            return
+        
+    print(f"{cmd}: not found")
+
 
 commands = {
     "exit": lambda: sys.exit(0),
     "echo": lambda *args: print(" ".join(args)),
-    "type": lambda cmd: print(
-        f"{cmd} is a shell builtin" if cmd in commands else f"{cmd}: not found"
-    ),
+    "type": type_cmd
 }
+
 
 def main():
     while True:
