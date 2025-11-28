@@ -2,7 +2,10 @@ import sys
 
 commands = {
     "exit": lambda: sys.exit(0),
-    "echo": lambda *args: print(" ".join(args))
+    "echo": lambda *args: print(" ".join(args)),
+    "type": lambda cmd: print(
+        f"{cmd} is a shell builtin" if cmd in commands else f"{cmd}: not found"
+    ),
 }
 
 def main():
