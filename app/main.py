@@ -5,7 +5,11 @@ def main():
     while True:
         sys.stdout.write("$ ")
         command = input()
-        print(f"{command}: command not found")
+
+        if command == "exit":
+            sys.exit(0)
+        else:
+            print(f"{command}: command not found")
 
 
 if __name__ == "__main__":
