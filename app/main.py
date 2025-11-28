@@ -5,6 +5,7 @@ from pathlib import Path
 def type_cmd(cmd):
     if cmd in commands:
         print(f"{cmd} is a shell builtin")
+        return
     
     paths = os.environ.get("PATH", "").split(os.pathsep)
     for path in paths:
